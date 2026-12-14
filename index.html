@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bet to Cash | Darpan Bhandari</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="https://gojiradarpan.github.io/my-website/projects/personal-projects/">&larr; BACK</a>
+
+    <h1>Free Bet to Cash</h1>
+    <p class="intro">See how much of a free bet you can turn into real cash.</p>
+
+    <div class="tabs" id="outcomeTabs">
+      <button class="tab active" onclick="setOutcomes(2)">2 outcomes</button>
+      <button class="tab" onclick="setOutcomes(3)">3 outcomes</button>
+      <button class="tab" onclick="setOutcomes(4)">4 outcomes</button>
+    </div>
+
+    <div class="panel">
+      <div class="row" id="inputs"></div>
+
+      <label class="free-label">Put the free bet on</label>
+      <div class="tabs" id="freeTabs"></div>
+
+      <div class="result">
+        <div class="result-main">
+          <div class="result-label">Cash conversion:</div>
+          <div id="percent">0.00%</div>
+        </div>
+        <div id="note">Enter all odds</div>
+      </div>
+    </div>
+
+    <p class="info"><strong>Baseline:</strong> 63% is a good conversion. Aim for that or higher.<br>
+    Odds are in decimal format. Odds can change before you place your bets.</p>
+
+    <footer>Built by Darpan Bhandari</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

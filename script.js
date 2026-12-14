@@ -1,0 +1,98 @@
+var names = {
+  2: ["Team A", "Team B"],
+  3: ["Outcome A", "Outcome B", "Outcome C"],
+  4: ["Outcome A", "Outcome B", "Outcome C", "Outcome D"]
+};
+
+var examples = {
+  2: ["5", "1.187"],
+  3: ["5", "4", "1.688"],
+  4: ["5", "4", "4", "2.92"]
+};
+
+var count = 2;
+var freeChoice = "auto";
+
+function setOutcomes(n) {
+  count = n;
+  freeChoice = "auto";
+
+  var tabs = document.querySelectorAll("#outcomeTabs .tab");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("active", i === n - 2);
+  }
+
+  var freeHtml = '<button class="tab active" onclick="setFree(\'auto\')">Highest odds</button>';
+  for (var i = 0; i < n; i++) {
+    freeHtml += '<button class="tab" onclick="setFree(' + i + ')">' + names[n][i] + '</button>';
+  }
+  document.getElementById("freeTabs").innerHTML = freeHtml;
+
+  var html = "";
+  for (var i = 0; i < n; i++) {
+    html += '<div class="field">' +
+            '<label for="odds' + i + '">Odds for ' + names[n][i] + '</label>' +
+            '<input type="number" id="odds' + i + '" step="any" min="1" placeholder="e.g. ' + examples[n][i] + '" oninput="calculate()">' +
+            '</div>';
+  }
+  document.getElementById("inputs").innerHTML = html;
+  calculate();
+}
+
+function conversion(odds, freeIndex) {
+  var sum = 0;
+  for (var i = 0; i < odds.length; i++) {
+    if (i !== freeIndex) {
+      sum += 1 / odds[i];
+    }
+  }
+  return (odds[freeIndex] - 1) * (1 - sum);
+}
+
+function calculate() {
+  var percent = document.getElementById("percent");
+  var note = document.getElementById("note");
+
+  var odds = [];
+  for (var i = 0; i < count; i++) {
+    var value = parseFloat(document.getElementById("odds" + i).value);
+    if (!(value > 1)) {
+      percent.textContent = "0.00%";
+      note.textContent = "Enter all odds (above 1)";
+      return;
+    }
+    odds.push(value);
+  }
+
+  var freeIndex = 0;
+  if (freeChoice === "auto") {
+    for (var i = 1; i < count; i++) {
+      if (odds[i] > odds[freeIndex]) {
+        freeIndex = i;
+      }
+    }
+  } else {
+    freeIndex = freeChoice;
+  }
+
+  var result = conversion(odds, freeIndex);
+  percent.textContent = (result * 100).toFixed(2) + "%";
+
+  if (result <= 0) {
+    note.textContent = "Free bet on " + names[count][freeIndex] + " loses money";
+  } else {
+    note.textContent = "Free bet on " + names[count][freeIndex];
+  }
+}
+
+function setFree(choice) {
+  freeChoice = choice;
+  var buttons = document.querySelectorAll("#freeTabs .tab");
+  for (var i = 0; i < buttons.length; i++) {
+    var isActive = (choice === "auto") ? i === 0 : i === choice + 1;
+    buttons[i].classList.toggle("active", isActive);
+  }
+  calculate();
+}
+
+setOutcomes(2);
