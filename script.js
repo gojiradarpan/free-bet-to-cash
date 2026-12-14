@@ -59,6 +59,7 @@ function calculate() {
     if (!(value > 1)) {
       percent.textContent = "0.00%";
       note.textContent = "Enter all odds (above 1)";
+      showBreakdown([], -1);
       return;
     }
     odds.push(value);
@@ -83,6 +84,41 @@ function calculate() {
   } else {
     note.textContent = "Free bet on " + names[count][freeIndex];
   }
+
+  showBreakdown(odds, freeIndex);
+}
+
+function money(amount) {
+  if (amount < 0) {
+    return "-€" + (-amount).toFixed(2);
+  }
+  return "€" + amount.toFixed(2);
+}
+
+function showBreakdown(odds, freeIndex) {
+  var box = document.getElementById("breakdown");
+  var freeBet = parseFloat(document.getElementById("freeBet").value);
+
+  if (!(freeBet > 0) || freeIndex < 0) {
+    box.innerHTML = '<div class="line"><span>Enter a free bet amount and all odds to see your bets.</span></div>';
+    return;
+  }
+
+  var win = freeBet * (odds[freeIndex] - 1);
+  var total = 0;
+  var html = '<div class="line"><span>Free bet on ' + names[count][freeIndex] + ' @ ' + odds[freeIndex] + '</span><strong>' + money(freeBet) + '</strong></div>';
+
+  for (var i = 0; i < odds.length; i++) {
+    if (i !== freeIndex) {
+      var stake = win / odds[i];
+      total += stake;
+      html += '<div class="line"><span>Your money on ' + names[count][i] + ' @ ' + odds[i] + '</span><strong>' + money(stake) + '</strong></div>';
+    }
+  }
+
+  html += '<div class="line"><span>Total of your own money</span><strong>' + money(total) + '</strong></div>';
+  html += '<div class="line profit"><span>Guaranteed profit, whoever wins</span><strong>' + money(win - total) + '</strong></div>';
+  box.innerHTML = html;
 }
 
 function setFree(choice) {
