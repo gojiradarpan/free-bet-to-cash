@@ -20,6 +20,13 @@
     </div>
 
     <div class="panel">
+      <div class="row amount-row">
+        <div class="field">
+          <label for="freeBet">Free bet amount (€)</label>
+          <input type="number" id="freeBet" step="any" min="0" placeholder="e.g. 10" oninput="calculate()">
+        </div>
+      </div>
+
       <div class="row" id="inputs"></div>
 
       <label class="free-label">Put the free bet on</label>
@@ -32,6 +39,8 @@
         </div>
         <div id="note">Enter all odds</div>
       </div>
+
+      <div id="breakdown"></div>
     </div>
 
     <p class="info"><strong>Baseline:</strong> 63% is a good conversion. Aim for that or higher.<br>
