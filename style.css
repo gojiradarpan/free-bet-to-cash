@@ -134,6 +134,35 @@ input:focus {
   color: #a3a3a3;
 }
 
+.amount-row {
+  margin-bottom: 16px;
+}
+
+#breakdown {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  color: #a3a3a3;
+}
+
+.line strong {
+  color: #ffffff;
+}
+
+.line.profit strong {
+  color: #99CC66;
+  font-size: 16px;
+}
+
 .info {
   color: #a3a3a3;
   font-size: 14px;
