@@ -32,7 +32,7 @@ function setOutcomes(n) {
   for (var i = 0; i < n; i++) {
     html += '<div class="field">' +
             '<label for="odds' + i + '">Odds for ' + names[n][i] + '</label>' +
-            '<input type="number" id="odds' + i + '" step="any" min="1" placeholder="e.g. ' + examples[n][i] + '" oninput="calculate()">' +
+            '<input type="text" inputmode="decimal" id="odds' + i + '" placeholder="e.g. ' + examples[n][i] + '" oninput="calculate()">' +
             '</div>';
   }
   document.getElementById("inputs").innerHTML = html;
@@ -49,13 +49,19 @@ function conversion(odds, freeIndex) {
   return (odds[freeIndex] - 1) * (1 - sum);
 }
 
+// Reads a number from a text box. A comma works too: 2,50 = 2.50
+function readNumber(id) {
+  var text = document.getElementById(id).value.trim().replace(",", ".");
+  return text === "" ? NaN : Number(text);
+}
+
 function calculate() {
   var percent = document.getElementById("percent");
   var note = document.getElementById("note");
 
   var odds = [];
   for (var i = 0; i < count; i++) {
-    var value = parseFloat(document.getElementById("odds" + i).value);
+    var value = readNumber("odds" + i);
     if (!(value > 1)) {
       percent.textContent = "0.00%";
       note.textContent = "Enter all odds (above 1)";
@@ -97,7 +103,7 @@ function money(amount) {
 
 function showBreakdown(odds, freeIndex) {
   var box = document.getElementById("breakdown");
-  var freeBet = parseFloat(document.getElementById("freeBet").value);
+  var freeBet = readNumber("freeBet");
 
   if (!(freeBet > 0) || freeIndex < 0) {
     box.innerHTML = '<div class="line"><span>Enter a free bet amount and all odds to see your bets.</span></div>';
