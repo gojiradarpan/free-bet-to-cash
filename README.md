@@ -7,13 +7,14 @@ A small web page that shows how much of a free bet you can turn into real cash, 
 ## What it does
 
 - Enter the odds for every outcome and it shows the **cash conversion**: the percentage of the free bet you keep, whatever the result is.
+- Enter the **free bet amount** to see how much to bet on each other outcome, the total of your own money and the guaranteed profit.
 - Works for 2, 3 or 4 outcomes.
 - Choose where the free bet goes: on the **highest odds** (the default) or on any outcome you pick.
 - Tells you when a free bet on that outcome would lose money.
 
 **Baseline:** 63% is a good conversion. For example, a free bet at 5.00 hedged at 1.187 converts at about 63%.
 
-Odds are in decimal format (e.g. 2.50).
+Odds are in decimal format (e.g. 2.50). A comma also works (2,50).
 
 ## The formula
 
@@ -25,16 +26,6 @@ hedge stake = free bet × (free bet odds - 1) / hedge odds
 ## Built with
 
 Plain HTML, CSS and JavaScript (index.html, style.css and script.js), no frameworks. Hosted with GitHub Pages.
-
-## Run it locally
-
-```
-git clone https://github.com/gojiradarpan/free-bet-to-cash.git
-cd free-bet-to-cash
-open index.html # macOS
-```
-
-On Windows or Linux, just double-click index.html.
 
 ## Part of my portfolio
 
